@@ -1,0 +1,10 @@
+{
+ "title": "Software Upgrade to v1.7.0: Integration of DeFi Suite and Wasm Smart Contracts",
+ "authors": [
+  "Uniocean Core Development Team"
+ ],
+ "summary": "This proposal initiates the v170 software upgrade, which introduces the core CosmWasm engine and a comprehensive suite of DeFi modules including Oracle, Exchange, Insurance, and Token Factory.",
+ "details": "The v1.7.0 upgrade is a major milestone for the Uniocean network. It transitions the chain into a fully functional DeFi and Smart Contract platform. Key technical changes include:\n\n1. **CosmWasm Integration**: Enabling permissioned/permissionless deployment of Rust-based smart contracts.\n2. **New Module Stores**: Addition of KV stores for 'exchange', 'insurance', 'oracle', 'revenue', 'tokenfactory', 'permissions', and 'schedwasm'.\n3. **Authz Support**: Implementation of the authz module for granular account delegation.\n4. **State Cleanup**: Finalization of store migrations from the preceding v1.6.1 cleanup phase.\n\nNode operators must switch to the v1.7.0 binary upon reaching the upgrade height.",
+ "proposal_forum_url": "",
+ "vote_option_context": "Voting YES signifies approval for the network to transition to v1.7.0 and activate the new DeFi and Wasm modules. Voting NO maintains the current network state without the new features."
+}

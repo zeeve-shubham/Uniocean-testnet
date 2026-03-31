@@ -1,0 +1,10 @@
+{
+    "title": "Reduce Governance Periods to 10 Minutes",
+    "authors": [
+        "oceanx10d07y265gmmuvt4z0w9aw880jnsr700jznxlx6"
+    ],
+    "summary": "Reduce governance voting period and max deposit period from 7 hours to 10 minutes for faster proposal cycles.",
+    "details": "Currently, the governance voting_period and max_deposit_period are set to 7 hours, which slows down the proposal lifecycle.\n\nFor testing and rapid iteration purposes, this proposal suggests reducing both parameters to 10 minutes (600 seconds).\n\nThis change will:\n- Speed up governance proposal execution\n- Enable faster testing cycles\n- Improve operational efficiency during active development phases\n\nThis configuration is intended for testing environments and may be revisited for mainnet deployments.\n\nNo other governance parameters are being modified in this proposal.",
+    "proposal_forum_url": "",
+    "vote_option_context": "Validators are encouraged to vote YES to enable faster governance cycles for testing purposes."
+}

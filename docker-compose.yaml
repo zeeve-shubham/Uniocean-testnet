@@ -1,0 +1,95 @@
+version: '3'
+
+services:
+
+  unioceannode1:
+    container_name: unioceannode1
+    image: uniocean:v1
+    # tail -F /dev/null"
+    command: bash -c "
+      /root/uniocean/unioceand start --pruning=nothing --log_level=info --api.enable --minimum-gas-prices=0.000000001oceanx --json-rpc.api=eth,txpool,personal,net,debug,web3"
+    ports:
+      - "47656:26656"  # P2P port
+      - "47657:26657"  # RPC port
+      - "5545:8545" #ETH RPC
+      - "1317:1317" #Cosmos API
+      - "9090:9090" #gRPC
+    volumes:
+      - ./uniocean-node1:/root/.uniocean
+    networks:
+      - unioceand_net
+
+  unioceannode2:
+    container_name: unioceannode2
+    image: uniocean:v1
+    # tail -F /dev/null"
+    command: bash -c "
+      /root/uniocean/unioceand start --pruning=nothing --log_level=info --api.enable --minimum-gas-prices=0.000000001oceanx --json-rpc.api=eth,txpool,personal,net,debug,web3"
+    ports:
+      - "48656:26656"  # P2P port
+      - "48657:26657"  # RPC port
+      - "6545:8545" #ETH RPC
+    volumes:
+      - ./uniocean-node2:/root/.uniocean
+    networks:
+      - unioceand_net
+
+  unioceannode3:
+    container_name: unioceannode3
+    image: uniocean:v1
+    # tail -F /dev/null"
+    command: bash -c "
+      /root/uniocean/unioceand start --pruning=nothing --log_level=info --api.enable --log_level=info --minimum-gas-prices=0.000000001oceanx --json-rpc.api=eth,txpool,personal,net,debug,web3"
+    ports:
+      - "49656:26656"  # P2P port
+      - "49657:26657"  # RPC port
+      - "7545:8545" #ETH RPC
+    volumes:
+      - ./uniocean-node3:/root/.uniocean
+    networks:
+      - unioceand_net
+
+  unioceannode4:
+    container_name: unioceannode4
+    image: uniocean:v1
+    # tail -F /dev/null"
+    command: bash -c "
+      /root/uniocean/unioceand start --pruning=nothing --log_level=info --api.enable --log_level=info --minimum-gas-prices=0.000000001oceanx --json-rpc.api=eth,txpool,personal,net,debug,web3"
+    ports:
+      - "57656:26656"  # P2P port
+      - "57657:26657"  # RPC port
+      - "9545:8545" #ETH RPC
+    volumes:
+      - ./uniocean-node4:/root/.uniocean
+    networks:
+      - unioceand_net
+
+  price-feeder:
+    container_name: price-feeder
+    build:
+      context: .
+      dockerfile: price-feeder/Dockerfile
+    depends_on:
+      - unioceannode1
+    working_dir: /opt/price-feeder
+    command: >
+      bash -ec "
+      mkdir -p /root/uniocean/config;
+      cp /etc/uniocean/client.toml /root/uniocean/config/client.toml;
+      if ! unioceand keys show user1 --home /root/uniocean --keyring-backend test >/dev/null 2>&1; then
+        echo \"$${USER1_MNEMONIC}\" | unioceand keys add user1 --recover --home /root/uniocean --keyring-backend test;
+      fi;
+      exec price-feeder
+      "
+    environment:
+      USER1_MNEMONIC: "exchange myself bonus harbor cram loop oil invite balance remove bleak plate camp illness memory resist garbage deer midnight stairs nasty spring during trumpet"
+    volumes:
+      - ./uniocean-node1/config/client.toml:/etc/uniocean/client.toml:ro
+      - ./price-feeder/config.yaml:/opt/price-feeder/config.yaml:ro
+      - ./price-feeder/keyring-test:/root/uniocean/keyring-test
+    restart: unless-stopped
+    networks:
+      - unioceand_net
+
+networks:
+  unioceand_net:

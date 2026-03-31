@@ -1,0 +1,11 @@
+{
+  "address": "86269C30A2DD152D432CDB37B7BB3ED73D5D065F",
+  "pub_key": {
+    "type": "tendermint/PubKeyEd25519",
+    "value": "SrcklbNDahR6YEVp3fKOcGmuh+XzPpM990PPPwxUteY="
+  },
+  "priv_key": {
+    "type": "tendermint/PrivKeyEd25519",
+    "value": "b55bqjPID9oGK6GMRvq18PTlwBDRQlwNEBKtCj4lO8RKtySVs0NqFHpgRWnd8o5waa6H5fM+kz33Q88/DFS15g=="
+  }
+}

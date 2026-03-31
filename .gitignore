@@ -1,0 +1,10 @@
+bins/unioceand
+bins/price-feeder
+build/unioceand
+price-feeder/price-feeder
+
+*.tar
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tgz

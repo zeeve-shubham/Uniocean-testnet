@@ -1,0 +1,127 @@
+# Price Feeder Configuration
+
+# Cosmos Chain Settings
+cosmos:
+  node_rpc: "http://unioceannode1:26657" # Use container name + internal port since both are on unioceand_net
+  chain_id: "uniocean_684-1"
+  keyring_backend: "test" # Persistent local keyring so unioceand can resolve the imported feeder key
+  home_dir: "/root/uniocean" # Matches the volume mount: ./price-feeder:/root/uniocean/
+
+# Feeder Account
+feeder:
+  address: "oceanx16vsmkpsr5h5p5n0mmzraenxvkm7ypmjkys42kv"
+  key_name: "user1" # Name of key in keyring (use 'unioceand keys list' to see available keys)
+  # For production, use keyring instead of mnemonic in config
+  mnemonic: "exchange myself bonus harbor cram loop oil invite balance remove bleak plate camp illness memory resist garbage deer midnight stairs nasty spring during trumpet"
+
+# Transaction Settings
+tx:
+  gas: 500000
+  gas_adjustment: 2
+  gas_prices: "200000000000oceanx"
+
+# Update Settings
+update:
+  interval: "30s" # How often to fetch and relay prices
+
+# EVM Settings (for reading API3 prices)
+evm:
+  rpc_endpoint: "https://sepolia-rollup.arbitrum.io/rpc"
+  chain_id: "421614"
+
+# Price Symbols Configuration
+# Each symbol can fetch from its own RPC endpoint
+# Using REAL addresses that have active feeds
+symbols:
+  # ===== POLYGON AMOY (80002) - HAS DATA =====
+  # ETH/USD - from Polygon Amoy via proxy
+  - symbol: "ETH/USD"
+    rpc_endpoint: "https://rpc-amoy.polygon.technology"
+    evm_chain_id: "80002"
+    proxy_address: "0x3431E6b2720A174e9779877d426c4032ddD0C093"
+    enabled: true
+
+  # BTC/USD - from Polygon Amoy via proxy
+  - symbol: "BTC/USD"
+    rpc_endpoint: "https://rpc-amoy.polygon.technology"
+    evm_chain_id: "80002"
+    proxy_address: "0x0a6a059Ebde2131B9Fbc3d1Df6db1ce9C10E44EB"
+    enabled: true
+
+  # ===== POLYGON AMOY TESTNET (80002) - Fallback =====
+  - symbol: "XRP/USD"
+    rpc_endpoint: "https://rpc-amoy.polygon.technology"
+    evm_chain_id: "80002"
+    proxy_address: "0x0000000000000000000000000000000000000000" # TODO
+    enabled: false
+
+  # ===== UNIOCEAN TESTNET (684) - Fallback =====
+  - symbol: "SOL/USD"
+    rpc_endpoint: "https://rpc1.testnet.uniocean.network"
+    evm_chain_id: "684"
+    proxy_address: "0x0000000000000000000000000000000000000000" # TODO
+    enabled: false
+
+  # ===== POLYGON AMOY TESTNET (80002) =====
+  # SOL/USD - from Polygon Amoy (if deployed)
+  - symbol: "SOL/USD"
+    rpc_endpoint: "https://rpc-amoy.polygon.technology"
+    evm_chain_id: "80002"
+    proxy_address: "0x0000000000000000000000000000000000000000" # TODO: Find proxy address
+    enabled: false
+
+  # ===== UNIOCEAN TESTNET (684) =====
+  # XRP/USD - from Uniocean Testnet (if deployed)
+  - symbol: "XRP/USD"
+    rpc_endpoint: "https://rpc1.testnet.uniocean.network"
+    evm_chain_id: "684"
+    proxy_address: "0x0000000000000000000000000000000000000000" # TODO: Find proxy address
+    enabled: false
+
+  - symbol: "ADA/USD"
+    rpc_endpoint: "https://rpc1.testnet.uniocean.network"
+    evm_chain_id: "684"
+    proxy_address: "0x0000000000000000000000000000000000000000" # TODO
+    enabled: false
+
+  - symbol: "USDT/USD"
+    rpc_endpoint: "https://rpc1.testnet.uniocean.network"
+    evm_chain_id: "684"
+    proxy_address: "0x0000000000000000000000000000000000000000" # TODO
+    enabled: false
+
+  - symbol: "USDC/USD"
+    rpc_endpoint: "https://rpc1.testnet.uniocean.network"
+    evm_chain_id: "684"
+    proxy_address: "0x0000000000000000000000000000000000000000" # TODO
+    enabled: false
+
+  # ===== UNIOCEAN TESTNET (684) - Native token pairs =====
+  - symbol: "PHO/OCN"
+    rpc_endpoint: "https://rpc1.testnet.uniocean.network"
+    evm_chain_id: "684"
+    proxy_address: "0x117B0767bEbe8Bd128C656DBE45843073bA12463"
+    enabled: true
+
+  - symbol: "PHO/USDT"
+    rpc_endpoint: "https://rpc1.testnet.uniocean.network"
+    evm_chain_id: "684"
+    proxy_address: "0x34ff8f622E7c3821CdbD66dF15B35a2AC58b3428"
+    enabled: true
+
+  - symbol: "OCN/PHO"
+    rpc_endpoint: "https://rpc1.testnet.uniocean.network"
+    evm_chain_id: "684"
+    proxy_address: "0x09f36E3B2a34De3506C64d34965EE1abD64b015F"
+    enabled: true
+
+  - symbol: "OCN/USDT"
+    rpc_endpoint: "https://rpc1.testnet.uniocean.network"
+    evm_chain_id: "684"
+    proxy_address: "0xe84f6bA2F2AAE9B97C4b3ac6523Ab6285bB5f300"
+    enabled: true
+
+# Logging
+logging:
+  level: "info"
+  format: "text"
